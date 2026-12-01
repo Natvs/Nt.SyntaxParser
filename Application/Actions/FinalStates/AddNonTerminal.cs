@@ -26,7 +26,7 @@ namespace Nt.Applications.SyntaxParser.Actions.FinalStates
                     Console.WriteLine($"A non terminal '{name}' already exists in the grammar.");
                     return;
                 }
-                grammar.GetBuilder().AddNonTerminal(name);
+                grammar.GetBuilder().AddNonTerminal(name, -1, out _);
                 Console.WriteLine($"Non terminal '{name}' added successfully.");
             }
         }

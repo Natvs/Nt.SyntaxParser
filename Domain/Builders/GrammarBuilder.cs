@@ -22,14 +22,23 @@ namespace Nt.Syntax.Builders
         /// </summary>
         /// <param name="name">Name of the terminal to add</param>
         /// <param name="line">The line number of the symbol in the source code. Defaults to -1.</param>
+        /// <param name="terminal">The terminal symbol that was added.</param>
         /// <returns>The current instance of <see cref="GrammarBuilder"/> for method chaining.</returns>
         /// <exception cref="RegisteredTerminalException">Thrown if the symbol is already registered as a terminal.</exception>
         /// <exception cref="RegisteredNonTerminalException">Thrown if the symbol is already registered as a non-terminal.</exception>
-        public GrammarBuilder AddTerminal(string name, int line = -1)
+        public GrammarBuilder AddTerminal(string name, int line, out Terminal terminal)
         {
-            if (_grammar.Terminals.Contains((t) => t.Symbol.Name == name)) throw new RegisteredTerminalException(name);
-            if (_grammar.NonTerminals.Contains((t) => t.Symbol.Name == name)) throw new RegisteredNonTerminalException(name);
-            _grammar.Terminals.Add(new Terminal(factory.Create(name), line));
+            if (_grammar.Terminals.Contains((t) => t.Symbol.Name == name))
+            {
+                if (line == -1) throw new RegisteredTerminalException(name);
+                throw new RegisteredTerminalException(name, line);
+            }
+            if (_grammar.NonTerminals.Contains((t) => t.Symbol.Name == name))
+            {   if (line == -1) throw new RegisteredNonTerminalException(name);
+                throw new RegisteredNonTerminalException(name, line);
+            }
+            terminal = new Terminal(factory.Create(name), line);
+            _grammar.Terminals.Add(terminal);
             return this;
         }
 
@@ -38,14 +47,24 @@ namespace Nt.Syntax.Builders
         /// </summary>
         /// <param name="name">Name of the non-terminal to add</param>
         /// <param name="line">The line number of the symbol in the source code. Defaults to -1.</param>
+        /// <param name="nonTerminal">The non-terminal symbol that was added.</param>
         /// <returns>The current instance of <see cref="GrammarBuilder"/> for method chaining.</returns>
         /// <exception cref="RegisteredNonTerminalException">Thrown if the symbol is already registered as a non-terminal.</exception>
         /// <exception cref="RegisteredTerminalException">Thrown if the symbol is already registered as a terminal.</exception>
-        public GrammarBuilder AddNonTerminal(string name, int line = -1)
+        public GrammarBuilder AddNonTerminal(string name, int line, out NonTerminal nonTerminal)
         {
-            if (_grammar.NonTerminals.Contains((t) => t.Symbol.Name == name)) throw new RegisteredNonTerminalException(name);
-            if (_grammar.Terminals.Contains((t) => t.Symbol.Name == name)) throw new RegisteredTerminalException(name);
-            _grammar.NonTerminals.Add(new NonTerminal(factory.Create(name), line));
+            if (_grammar.NonTerminals.Contains((t) => t.Symbol.Name == name)) 
+            {
+                if (line == -1) throw new RegisteredNonTerminalException(name);
+                throw new RegisteredNonTerminalException(name, line);
+            }
+            if (_grammar.Terminals.Contains((t) => t.Symbol.Name == name)) 
+            {
+                if (line == -1) throw new RegisteredTerminalException(name);
+                throw new RegisteredTerminalException(name, line);
+            }
+            nonTerminal = new NonTerminal(factory.Create(name), line);
+            _grammar.NonTerminals.Add(nonTerminal);
             return this;
         }
 

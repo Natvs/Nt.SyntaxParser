@@ -5,6 +5,8 @@ using Nt.Syntax.Actions;
 
 namespace Nt.Syntax
 {
+
+
     public class SyntaxBlock
     {
         // Patterns

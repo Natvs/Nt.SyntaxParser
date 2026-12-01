@@ -26,8 +26,8 @@ namespace Nt.Syntax.Actions
                 {
 
                     var name = grammar.RemoveEscapeCharacter(automatonToken.Value);
-                    grammar.GetBuilder().AddNonTerminal(name, automatonToken.Line);
-                    context.NonTerminal = grammar.NonTerminals.Get((nt) => nt.Name == name);
+                    grammar.GetBuilder().AddNonTerminal(name, automatonToken.Line, out var nonTerminal);
+                    context.NonTerminal = nonTerminal;
                 }
             }
             catch (RegisteredNonTerminalException) { } // Ignore those 2 exceptions for now

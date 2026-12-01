@@ -31,7 +31,7 @@ namespace Nt.Applications.SyntaxParser.Actions
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"\nError while loading/parsing grammar: { ex.Message }\nDirecting back to home\n");
+                Console.WriteLine($"\n{ ex.Message }\nDirecting back to home\n");
             }
         }
 

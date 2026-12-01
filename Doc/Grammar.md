@@ -6,6 +6,7 @@
   - [Non-terminals](#non-terminals)
   - [Rules](#rules)
   - [Regular expressions](#regular-expressions)
+  - [Symbols that need escaping](#symbols-that-need-escaping) 
 - [Importing an external grammar](#importing-an-external-grammar)
   - [Import from the grammar file](#import-from-the-grammar-file)
   - [Use the imported grammar](#use-the-imported-grammar)
@@ -53,18 +54,7 @@ TERMINALS (
 ```
 
 You may want to include the symbol `)`. In this case, you should escape it `')`.
-The escape character is configurable. Add `ESCAPE` followed by a character in the file to change it.
-
-The following example shows how to escape the terminal `)` with the character `#`.
-```
-ESCAPE #
-
-TERMINALS (
-	#)
-)
-```
-
-The escape character must be only one character, and it must not be `\`.
+See the section [Symbols that need escaping](#symbols-that-need-escaping) for more information.
 
 ### Non-terminals
 
@@ -94,6 +84,9 @@ RULES (
 )
 ```
 
+You may want to include the symbol `;` in a production. In this case, you should escape it `';`.
+See the section [Symbols that need escaping](#symbols-that-need-escaping) for more information.
+
 ### Regular expressions
 
 Regular expressions are similar to rules in that they also define how a non-terminal can be derived into a production, though the production is a string.
@@ -109,6 +102,28 @@ REGULAR EXPRESSIONS (
 Regular expressions can only be defined one time for a same axiom. 
 A good practice also states that there can't be non terminals being axioms of both a rule and a regular expression.
 
+### Symbols that need escaping
+
+Due the the parsing process, some symbols need escaping when used in a grammar file.
+Escaping a symbol is done by prefixing it with an escape character. The default escape character is `'`.
+
+```
+RULES (
+	EXPRESSION -> VAR = VAR `; ;
+)
+```
+
+The escape character is configurable. Add `ESCAPE` followed by a character in the file to change it.
+The escape character must be only one character, and it must not be `\`.
+
+The following example shows how to escape the terminal `)` with the character `#`.
+```
+ESCAPE #
+
+TERMINALS (
+	#)
+)
+```
 
 ## Importing an external grammar
 

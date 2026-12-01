@@ -25,8 +25,8 @@ namespace Nt.Syntax.Actions
                 if (token is AutomatonToken automatonToken)
                 {
                     var name = grammar.RemoveEscapeCharacter(automatonToken.Value);
-                    grammar.GetBuilder().AddTerminal(name, automatonToken.Line);
-                    context.Terminal = grammar.Terminals.Get((t) => t.Name == name);
+                    grammar.GetBuilder().AddTerminal(name, automatonToken.Line, out var terminal);
+                    context.Terminal = terminal;
                 }
             }
             catch (RegisteredNonTerminalException) { }
