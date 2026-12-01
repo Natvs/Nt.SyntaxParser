@@ -25,6 +25,7 @@ This project contains several custom exceptions to handle errors that may occur 
 |---|---|
 |`ImportFileNotFoundException`| The file you are trying to import was not found. |
 |`InvalidEscapeCharSymbolException`| When redefining the syntax escape character, the new symbol should neither be empty, nor `\` nor be longer than one character|
+|`ParserException`| An unhandled error occurs during parsing. This exception is a global exception for exceptions not listed above. Please open an issue. |
 
 ## Unlisted exceptions
 Other exceptions may occur. If that happens, please [open an issue](https://github.com/Natvs/Nt.Parser/issues) on Github.

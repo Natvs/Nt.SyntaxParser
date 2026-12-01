@@ -1,4 +1,5 @@
 ﻿using Nt.Syntax.Builders;
+using Nt.Syntax.Exceptions;
 using Nt.Syntax.Exportation;
 
 namespace Nt.Syntax.Structures
@@ -59,6 +60,14 @@ namespace Nt.Syntax.Structures
            return this.ToString(ExportationMode.Original);
         }
 
+        /// <summary>
+        /// Merges two grammars into a new grammar.
+        /// </summary>
+        /// <param name="grammar1">First grammar to merge</param>
+        /// <param name="grammar2">Second grammar to merge</param>
+        /// <returns>A new grammar that is the result of merging the two input grammars</returns>
+        /// <exception cref="RegisteredTerminalException">Thrown when a non-terminal of the second grammar is defined as a terminal of the first exception.</exception>
+        /// <exception cref="RegisteredNonTerminalException">Thrown when a terminal of the second grammar is defined as a non-terminal of the first exception.</exception>
         public static Grammar operator + (Grammar grammar1, Grammar grammar2)
         {
             var joinedGrammar = new Grammar();
@@ -67,26 +76,34 @@ namespace Nt.Syntax.Structures
             // Merge terminals
             foreach (var terminal in grammar1.Terminals)
             {
-                builder.AddTerminal(terminal.Name, -1);
+                builder.AddTerminal(terminal.Name, -1, out _);
             }
             foreach (var terminal in grammar2.Terminals)
             {
-                if (!joinedGrammar.Terminals.Contains((t) => t.Name == terminal.Name))
+                try
                 {
-                    builder.AddTerminal(terminal.Name, -1);
+                    builder.AddTerminal(terminal.Name, -1, out _);
+                }
+                catch (RegisteredTerminalException)
+                {
+                    // Ignore duplicate terminals
                 }
             }
 
             // Merge non-terminals
             foreach (var nonTerminal in grammar1.NonTerminals)
             {
-                builder.AddNonTerminal(nonTerminal.Name, -1);
+                builder.AddNonTerminal(nonTerminal.Name, -1, out _);
             }
             foreach (var nonTerminal in grammar2.NonTerminals)
             {
-                if (!joinedGrammar.NonTerminals.Contains((nt) => nt.Name == nonTerminal.Name))
+                try
                 {
-                    builder.AddNonTerminal(nonTerminal.Name, -1);
+                    builder.AddNonTerminal(nonTerminal.Name, -1, out _);
+                }
+                catch (RegisteredNonTerminalException)
+                {
+                    // Ignore duplicate non-terminals
                 }
             }
 

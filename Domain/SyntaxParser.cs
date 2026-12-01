@@ -125,15 +125,7 @@ namespace Nt.Syntax
 
                 return Grammar;
             }
-            catch (InternalException)
-            {
-                throw;
-                //throw new InternalException("An error occurred while trying to parse the string.");
-            }
-            catch
-            {
-                throw;
-            }
+            catch (InternalException ex) { throw new ParserException(ex.Message); }
         }
 
         /// <summary>
@@ -148,12 +140,8 @@ namespace Nt.Syntax
                 string content = File.ReadAllText(path);
                 return ParseString(content);
             }
-            catch (InternalException) { throw; }
             catch (FileNotFoundException) { throw; }
-            catch
-            {
-                throw new InternalException($"An error occurred while trying to parse the file at {path}.");
-            }
+            catch (InternalException ex) { throw new ParserException(ex.Message); }
         }
 
     }

@@ -25,7 +25,7 @@ namespace Nt.Applications.SyntaxParser.Actions.FinalStates
                     Console.WriteLine($"A terminal '{name}' already exists in the grammar.");
                     return;
                 }
-                grammar.GetBuilder().AddTerminal(name);
+                grammar.GetBuilder().AddTerminal(name, -1, out _);
                 Console.WriteLine($"Terminal '{name}' added successfully.");
             }
         }

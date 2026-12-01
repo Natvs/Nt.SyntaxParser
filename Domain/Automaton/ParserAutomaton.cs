@@ -13,9 +13,9 @@ namespace Nt.Syntax.Automaton
     {
         private Action? EndAction { get; set; }
 
-        public static string TerminalPattern { get; } = $"[^|;()]*";
+        public static string TerminalPattern { get; } = $"\\S*";
         public static string NonTerminalPattern { get; } = $"^<?[A-Za-z0-9_]+>?$";
-        public static string TokenPattern { get; } = $"[^|;()]*";
+        public static string TokenPattern { get; } = $"\\S*";
 
         // Generation
         protected override void Build()
@@ -122,17 +122,17 @@ namespace Nt.Syntax.Automaton
                 )
                 .AddTransition(
                     new StringTransition(derivationState)
-                    .AddPattern(TokenPattern)
-                    .SetAction(new AddRuleDerivationAction(Grammar, Context))
-                )
-                .AddTransition(
-                    new StringTransition(derivationState)
                     .Include("|")
                     .SetAction(new CreateSameRuleAction(Grammar, Context))
                 )
                 .AddTransition(
                     new StringTransition(block.CloseState)
                     .Include(";")
+                )
+                .AddTransition(
+                    new StringTransition(derivationState)
+                    .AddPattern(TokenPattern)
+                    .SetAction(new AddRuleDerivationAction(Grammar, Context))
                 );
             block.CloseState
                 .AddTransition(

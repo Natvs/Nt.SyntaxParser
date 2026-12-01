@@ -44,6 +44,22 @@ namespace Nt.Tests.Syntax
             AssertTokens(grammar.Terminals, ["a", "b", "c"]);
         }
 
+        [Fact]
+        public void SyntaxParser_SingleTerminalSymbol_ValidResult()
+        {
+            var grammar = ParseTest(TestType.Syntax, "SingleTerminalSymbol");
+
+            AssertTokens(grammar.Terminals, [";"]);
+        }
+
+        [Fact]
+        public void SyntaxParser_SingleTerminalEscapedSymbol_ValidResult()
+        {
+            var grammar = ParseTest(TestType.Syntax, "SingleTerminalEscapedSymbol");
+
+            AssertTokens(grammar.Terminals, [")"]);
+        }
+
         #endregion
 
         #region Axiom
@@ -111,6 +127,16 @@ namespace Nt.Tests.Syntax
                 ("B", ["d"]), ("B", ["e"]), ("B", ["f"]),
                 ("C", ["g"]), ("C", ["h"]), ("C", ["i"])
             ]);
+        }
+
+        [Fact]
+        public void SyntaxParser_SingleRuleEscapedSymbol_ValidResult()
+        {
+            var grammar = ParseTest(TestType.Syntax, "SingleRuleEscapedSymbol");
+
+            AssertTokens(grammar.NonTerminals, ["A"]);
+            AssertTokens(grammar.Terminals, [";"]);
+            AssertRules(grammar, [("A", [";"])]);
         }
 
         [Fact]
